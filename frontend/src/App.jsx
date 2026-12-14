@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getTodos, createTodo, deleteTodo } from './api';
+import { getTodos, createTodo, deleteTodo, login } from './api';
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -8,6 +8,9 @@ function App() {
   const [title, setTitle] = useState('');
   const [token, setToken] = useState(() => localStorage.getItem('token'));
   const [error, setError] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginFailed, setLoginFailed] = useState(false);
 
   useEffect(() => {
     if (!token) return;
@@ -88,13 +91,52 @@ function App() {
     setToken(null);
     setTodos([]);
     setError('');
+    setLoginFailed(false);
+  };
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      const { token: authToken } = await login(username, password);
+      localStorage.setItem('token', authToken);
+      setToken(authToken);
+      setError('');
+    } catch (err) {
+      if (err.status === 401) {
+        setLoginFailed(true);
+      } else {
+        setError(err.message);
+      }
+    }
   };
 
   if (!token) {
-
+    if (loginFailed) {
+      return <a href="https://www.google.com/">Google</a>;
+    }
     return (
-      <h1> there is no token</h1>,
-      <a href="https://www.google.com/">Login</a>
+      <div style={{ padding: '2rem', fontFamily: 'sans-serif', maxWidth: '600px', margin: '0 auto' }}>
+        <h1>התחברות</h1>
+        {error && <p role="alert">{error}</p>}
+        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <input
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="שם משתמש"
+            autoComplete="username"
+            required
+          />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="סיסמה"
+            autoComplete="current-password"
+            required
+          />
+          <button type="submit">התחברות</button>
+        </form>
+      </div>
     );
   }
 
