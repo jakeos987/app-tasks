@@ -51,17 +51,33 @@ jobs:
     needs: build-and-push-backend
     runs-on: ubuntu-latest
 
+    # steps:
+    #   - name: Install OpenShift CLI
+    #     uses: redhat-actions/oc-installer@v1
+
+    #   - name: Log in to OpenShift
+    #     uses: redhat-actions/oc-login@v1
+    #     with:
+    #       openshift_server_url: ${{ secrets.OPENSHIFT_SERVER }}
+    #       openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+    #       insecure_skip_tls_verify: true
+    #       namespace: jakeos-dev
+
+    #   - name: Update Backend ImageStream
+    #     run: oc import-image backend-api:latest
     steps:
-      - name: Install OpenShift CLI
-        uses: redhat-actions/oc-installer@v1
+    - name: Install OpenShift CLI
+      uses: redhat-actions/openshift-tools-installer@v3
+      with:
+        oc: "4"
 
-      - name: Log in to OpenShift
-        uses: redhat-actions/oc-login@v1
-        with:
-          openshift_server_url: ${{ secrets.OPENSHIFT_SERVER }}
-          openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
-          insecure_skip_tls_verify: true
-          namespace: jakeos-dev
+    - name: Log in to OpenShift
+      uses: redhat-actions/oc-login@v2
+      with:
+        openshift_server_url: ${{ secrets.OPENSHIFT_SERVER }}
+        openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+        insecure_skip_tls_verify: true
+        namespace: jakeos-dev
 
-      - name: Update Backend ImageStream
-        run: oc import-image backend-api:latest
+    - name: Update Backend ImageStream
+      run: oc import-image backend-api:latest
