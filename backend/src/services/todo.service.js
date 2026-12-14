@@ -1,6 +1,7 @@
 const AppDataSource = require('../data-source');
 
-const tasksPerPage = Number(process.env.TASKS_PER_PAGE || 5);
+const pageCapacity = 5
+const tasksPerPage = Number(process.env.TASKS_PER_PAGE || pageCapacity);
 if (!Number.isSafeInteger(tasksPerPage) || tasksPerPage < 1) {
   throw new Error('TASKS_PER_PAGE must be a positive integer');
 }
