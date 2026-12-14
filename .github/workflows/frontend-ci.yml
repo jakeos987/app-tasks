@@ -53,12 +53,10 @@ jobs:
 
     steps:
     - name: Install OpenShift CLI
-      uses: redhat-actions/openshift-tools-installer@v3
-      with:
-        oc: "4"
+      uses: redhat-actions/oc-installer@v1
 
     - name: Log in to OpenShift
-      uses: redhat-actions/oc-login@v2
+      uses: redhat-actions/oc-login@v1
       with:
         openshift_server_url: ${{ secrets.OPENSHIFT_SERVER }}
         openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
@@ -67,3 +65,19 @@ jobs:
 
     - name: Update Frontend ImageStream
       run: oc import-image frontend-ui:latest
+
+
+# steps:
+      # - name: Install OpenShift CLI
+      #   uses: redhat-actions/oc-installer@v1
+
+      # - name: Log in to OpenShift
+      #   uses: redhat-actions/oc-login@v1
+      #   with:
+      #     openshift_server_url: ${{ secrets.OPENSHIFT_SERVER }}
+      #     openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+      #     insecure_skip_tls_verify: true
+      #     namespace: jakeos-dev
+
+      # - name: Update Frontend ImageStream
+      #   run: oc import-image frontend-ui:latest
