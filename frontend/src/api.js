@@ -2,6 +2,7 @@
 const API_URL = import.meta.env.VITE_API_URL
   || 'https://backend-api-jakeos-dev.apps.rm3.7wse.p1.openshiftapps.com/api/todos';
 const AUTH_URL = API_URL.replace(/\/todos\/?$/, '/auth/login');
+const VERSION_URL = API_URL.replace(/\/todos\/?$/, '/version');
 
 const request = async (url, options = {}) => {
   const headers = { ...options.headers };
@@ -37,3 +38,4 @@ export const createTodo = (title) => request(API_URL, {
 export const deleteTodo = (id) => request(`${API_URL}/${id}`, {
   method: 'DELETE'
 });
+export const getBackendVersion = () => request(VERSION_URL);
