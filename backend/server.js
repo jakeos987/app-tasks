@@ -16,6 +16,11 @@ app.use(cors({
 }));
 app.use(express.json());
 
+// Which version is running. Public on purpose: it shows no private data.
+app.get('/api/version', (req, res) => {
+  res.json({ version: process.env.APP_VERSION || 'dev' });
+});
+
 // רישום הראוטים תחת נתיב בסיס
 app.use('/api/auth', authRoutes);
 app.use('/api/todos', authMiddleware, todoRoutes);

@@ -6,6 +6,10 @@ RUN npm install
 COPY . .
 ARG VITE_API_URL=https://backend-api-jakeos-dev.apps.rm3.7wse.p1.openshiftapps.com/api/todos
 ENV VITE_API_URL=$VITE_API_URL
+# Version number, passed in by GitHub Actions at build time ("dev" when built locally).
+# Vite only exposes variables that start with VITE_ to the browser code.
+ARG APP_VERSION=dev
+ENV VITE_APP_VERSION=$APP_VERSION
 RUN npm run build
 
 # שלב 2: Nginx ללא הרשאות (Unprivileged)

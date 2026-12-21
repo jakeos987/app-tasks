@@ -1,5 +1,24 @@
 import { useState, useEffect } from 'react';
-import { getTodos, createTodo, deleteTodo, login } from './api';
+import { getTodos, createTodo, deleteTodo, login, getBackendVersion } from './api';
+
+// Set at build time by the Dockerfile; "dev" when running locally.
+const FRONTEND_VERSION = import.meta.env.VITE_APP_VERSION || 'dev';
+
+function VersionFooter() {
+  const [backendVersion, setBackendVersion] = useState('...');
+
+  useEffect(() => {
+    getBackendVersion()
+      .then(({ version }) => setBackendVersion(version))
+      .catch(() => setBackendVersion('unknown'));
+  }, []);
+
+  return (
+    <footer dir="ltr" style={{ marginTop: '2rem', fontSize: '0.8rem', color: '#888', textAlign: 'center' }}>
+      frontend {FRONTEND_VERSION} · backend {backendVersion}
+    </footer>
+  );
+}
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -139,6 +158,7 @@ function App() {
           />
           <button type="submit">התחברות</button>
         </form>
+        <VersionFooter />
       </div>
     );
   }
@@ -174,6 +194,7 @@ function App() {
         <span>עמוד {page} מתוך {totalPages}</span>
         <button disabled={page >= totalPages} onClick={() => setPage(page + 1)}>הבא</button>
       </div>
+      <VersionFooter />
     </div>
   );
 }
