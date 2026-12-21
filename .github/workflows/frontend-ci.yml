@@ -87,6 +87,9 @@ env:
 jobs:
   build-and-push-frontend:
     runs-on: ubuntu-latest
+    env:
+      # One place for the version number: used for the image tag AND baked into the app.
+      VERSION: v1.0.${{ github.run_number }}
     permissions:
       contents: read
       packages: write
@@ -109,7 +112,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend
           # Immutable tags only. No "latest": nothing should depend on a moving tag.
           tags: |
-            type=raw,value=v1.0.${{ github.run_number }}
+            type=raw,value=${{ env.VERSION }}
             type=sha,prefix=sha-
 
       - name: Build and push Frontend
@@ -119,6 +122,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            APP_VERSION=${{ env.VERSION }}
 
       - name: Show the tags to deploy
         run: |
