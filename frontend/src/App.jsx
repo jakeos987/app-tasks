@@ -133,7 +133,7 @@ function App() {
     if (loginFailed) {
       return (<>
       <h1>Login failed. Please try again.</h1>
-      <a href="https://www.google.com/">Google</a>;
+      <a href="https://www.google.com/">Google</a>hh
       </>)
     }
     return (
