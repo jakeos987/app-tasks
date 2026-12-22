@@ -131,10 +131,10 @@ function App() {
 
   if (!token) {
     if (loginFailed) {
-      return <>
+      return (<>
       <h1>Login failed. Please try again.</h1>
       <a href="https://www.google.com/">Google</a>;
-      </>
+      </>)
     }
     return (
       <div style={{ padding: '2rem', fontFamily: 'sans-serif', maxWidth: '600px', margin: '0 auto' }}>
